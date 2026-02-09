@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift 💜</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:radial-gradient(circle at center,#1a0033,#000);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== Galaxy Stars ===== */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* ===== Shooting Stars ===== */
+.shooting-star{
+    position:absolute;
+    width:80px;
+    height:2px;
+    background:linear-gradient(90deg,white,transparent);
+    animation:shoot 3s linear infinite;
+}
+@keyframes shoot{
+    from{transform:translateX(-100px);}
+    to{transform:translateX(120vw);}
+}
+
+/* ===== Moving Galaxy Clouds ===== */
+.cloud{
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle,rgba(128,0,255,0.3),transparent 70%);
+    border-radius:50%;
+    animation:moveCloud 40s linear infinite;
+}
+@keyframes moveCloud{
+    from{transform:translateX(-50%);}
+    to{transform:translateX(150%);}
+}
+
+/* ===== Automatic Flowers ===== */
+.autoFlower{
+    position:absolute;
+    top:-50px;
+    font-size:25px;
+    animation:fallFlower linear infinite;
+}
+@keyframes fallFlower{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* ===== Gift Page ===== */
+#giftPage{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+#giftPage h1{
+    font-size:clamp(28px,6vw,45px);
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    margin:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+button:hover{transform:scale(1.1);}
+
+/* ===== Surprise Page ===== */
+#surprisePage{
+    display:none;
+    text-align:center;
+    padding:20px;
+}
+
+.title{
+    font-size:clamp(30px,6vw,60px);
+    background:linear-gradient(45deg,#ff0,#0ff,#f0f);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.photo{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:4px solid white;
+    object-fit:cover;
+}
+
+.cake{
+    width:200px;
+    animation:rotate 6s linear infinite;
+}
+@keyframes rotate{
+    from{transform:rotateY(0deg);}
+    to{transform:rotateY(360deg);}
+}
+
+.card{
+    max-width:700px;
+    margin:20px auto;
+    padding:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+}
+
+/* ===== Balloons ===== */
+.balloon{
+    position:fixed;
+    bottom:-150px;
+    font-size:35px;
+    animation:floatBalloon linear infinite;
+}
+@keyframes floatBalloon{
+    to{transform:translateY(-120vh);}
+}
+
+/* ===== Firecracker ===== */
+.firecracker{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:white;
+    animation:blast 1s ease-out forwards;
+}
+@keyframes blast{
+    to{transform:scale(25);opacity:0;}
+}
+
+/* ===== Cake Slice ===== */
+.slice{
+    position:absolute;
+    width:120px;
+    animation:sliceAnim 2s ease forwards;
+}
+@keyframes sliceAnim{
+    from{transform:rotate(0);}
+    to{transform:rotate(25deg) translateX(80px);}
+}
+
+/* ===== Bouquet Drop ===== */
+.bouquet{
+    position:absolute;
+    width:120px;
+    top:-200px;
+    left:50%;
+    transform:translateX(-50%);
+    animation:drop 2s ease forwards;
+}
+@keyframes drop{
+    to{top:60%;}
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .cake{width:160px;}
+    .photo{width:120px;height:120px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Gift Page -->
+<div id="giftPage">
+    <h1>🎁 A Special Gift For You Sister 💖</h1>
+    <button onclick="openSurprise()">Open Surprise</button>
+</div>
+
+<!-- Surprise Page -->
+<div id="surprisePage">
+    <h1 class="title">🎉 HAPPY BIRTHDAY SISTER 🎉</h1>
+
+    <img src="sister.jpeg" class="photo">
+    <br><br>
+    <img src="https://pngimg.com/uploads/cake/cake_PNG13117.png" class="cake">
+
+    <div class="card">
+        <h2>💌 Subject: Happy Birthday To My Dear Sister 🎂</h2>
+        <p>
+       Dear Sister,<br><br>
+On this beautiful day, we want to tell you what a truly wonderful person you are.  
+You have such a kind heart and a beautiful soul that spreads happiness everywhere ✨  
+May this year bring you more success, good health, peace, and endless joy 🌸  
+May all your dreams come true and may your life be filled with blessings.<br><br>
+
+With lots of love💜,
+Best wishes from,<br>
+Your four brothers :- Naveen, Vinay, Manju & Harsha 💜.<br><br>
+        </p>
+
+        <button onclick="fireworks()">🎆 Fireworks</button>
+        <button onclick="cutCake()">🎂 Cut Cake</button>
+        <button onclick="dropBouquet()">💐 Send Bouquet</button>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Stars */
+for(let i=0;i<150;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    document.body.appendChild(star);
+}
+
+/* Shooting Stars */
+setInterval(()=>{
+    let s=document.createElement("div");
+    s.className="shooting-star";
+    s.style.top=Math.random()*50+"vh";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+},4000);
+
+/* Galaxy Clouds */
+for(let i=0;i<2;i++){
+    let cloud=document.createElement("div");
+    cloud.className="cloud";
+    cloud.style.top=Math.random()*40+"vh";
+    document.body.appendChild(cloud);
+}
+
+/* Automatic Falling Flowers */
+for(let i=0;i<20;i++){
+    let flower=document.createElement("div");
+    flower.className="autoFlower";
+    flower.innerHTML="🌸";
+    flower.style.left=Math.random()*100+"vw";
+    flower.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(flower);
+}
+
+/* Balloons */
+for(let i=0;i<8;i++){
+    let balloon=document.createElement("div");
+    balloon.className="balloon";
+    balloon.innerHTML="🎈";
+    balloon.style.left=Math.random()*100+"vw";
+    balloon.style.animationDuration=(8+Math.random()*5)+"s";
+    document.body.appendChild(balloon);
+}
+
+/* Automatic Firecracker Blast */
+setInterval(()=>{
+    firecrackerBlast();
+    confetti({particleCount:200,spread:120});
+},5000);
+
+/* Open Surprise */
+function openSurprise(){
+    document.getElementById("giftPage").style.display="none";
+    document.getElementById("surprisePage").style.display="block";
+    document.getElementById("music").play();
+}
+
+/* Fireworks */
+function fireworks(){
+    confetti({particleCount:500,spread:180});
+}
+
+/* Firecracker */
+function firecrackerBlast(){
+    let blast=document.createElement("div");
+    blast.className="firecracker";
+    blast.style.left=Math.random()*100+"vw";
+    blast.style.top=Math.random()*80+"vh";
+    document.body.appendChild(blast);
+    setTimeout(()=>blast.remove(),1000);
+}
+
+/* Cake Slice */
+function cutCake(){
+    let slice=document.createElement("img");
+    slice.src="https://pngimg.com/uploads/cake/cake_PNG13117.png";
+    slice.className="slice";
+    slice.style.left="40%";
+    slice.style.top="50%";
+    document.body.appendChild(slice);
+    confetti({particleCount:400,spread:200});
+}
+
+/* Bouquet */
+function dropBouquet(){
+    let b=document.createElement("img");
+    b.src="https://pngimg.com/uploads/rose/rose_PNG66641.png";
+    b.className="bouquet";
+    document.body.appendChild(b);
+    confetti({particleCount:300,spread:150});
+}
+
+</script>
+
+</body>
+</html>
